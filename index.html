@@ -399,6 +399,19 @@ footer{margin-top:clamp(56px,8vw,96px); border-top:1px solid var(--line-soft); p
 .fab svg{width:17px;height:17px}
 @media(max-width:520px){ .fab span{display:none} .fab{padding:13px; border-radius:50%} }
 
+/* setup banner */
+.setup-note{
+  display:flex; flex-direction:column; gap:3px; margin-bottom:18px; padding:14px 18px;
+  border-radius:var(--r-md); background:rgba(214,158,46,.13); border:1px solid rgba(214,158,46,.38);
+  font-size:12.5px; color:#8A6110; line-height:1.55;
+}
+.setup-note b{font-size:13px; font-weight:640}
+.setup-note code{background:rgba(0,0,0,.07); padding:1px 5px; border-radius:5px; font-size:11.5px}
+@media (prefers-color-scheme: dark){
+  .setup-note{color:#E8C07A}
+  .setup-note code{background:rgba(255,255,255,.1)}
+}
+
 /* reveal */
 .rv{opacity:0; transform:translateY(18px); transition:opacity .7s var(--ease), transform .7s var(--ease)}
 .rv.in{opacity:1; transform:none}
@@ -602,6 +615,11 @@ footer{margin-top:clamp(56px,8vw,96px); border-top:1px solid var(--line-soft); p
         This takes about 60 seconds. Your details go straight to an EV Supreme advisor on WhatsApp —
         no account, no payment, no obligation.
       </p>
+    </div>
+
+    <div class="setup-note" id="setupNote" hidden>
+      <b>Setup in progress — the booking line is not connected yet.</b>
+      <span>Replace <code>CONFIG.whatsapp</code> in the page with the EV Supreme WhatsApp number to start receiving bookings.</span>
     </div>
 
     <div class="book-shell rv">
@@ -825,6 +843,9 @@ const PLACEHOLDER_WA = "60123456789";
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const isConfigured = () => CONFIG.whatsapp && CONFIG.whatsapp !== PLACEHOLDER_WA;
+
+/* ---------- setup guard ---------- */
+if (!isConfigured()) { const sn = $("#setupNote"); if (sn) sn.hidden = false; }
 
 /* ---------- year ---------- */
 $("#yr").textContent = new Date().getFullYear();
